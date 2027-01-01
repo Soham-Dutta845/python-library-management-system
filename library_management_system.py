@@ -57,7 +57,27 @@ def updateBook():
     fout=open("book.csv","w",newline='')
     writerobj=csv.writer(fout)
     writerobj.writerows(books)
+    print("Book successfully updated")
     fout.close()
 def deleteBook():
     import os
-    
+    import csv
+    fin=open("book.csv",'r',newline='')
+    fout=open("temp.csv",'w',newline='')
+    writerobj=csv.writer(fout)
+    readerobj=csv.reader(fin)
+    found=False
+    book_id=input("Enter book id to be deleted:")
+    for book in readerobj:
+        if book[0]==book_id:
+            found=True
+        else:
+            writerobj.writerow(book)
+    if found:
+        print("Book successfully found and deleted.")
+    else:
+        print("Book not found.")
+    fin.close()
+    fout.close()
+    os.remove("book.csv")
+    os.rename("temp.csv","book.csv")
